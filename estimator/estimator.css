@@ -147,13 +147,6 @@ dialog::backdrop{background:rgba(16,24,40,.45)}
 .dlist li small{display:block}
 .dlist span{display:flex;gap:6px}
 
-.playbook{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin-top:10px}
-.playbook>summary{font-family:var(--fd);font-weight:800;font-size:1.1rem;cursor:pointer;min-height:52px;display:flex;align-items:center}
-.playbook ol{padding-left:20px}.playbook li{margin:.4em 0}
-.playbook .tblw{overflow-x:auto}
-.playbook table{border-collapse:collapse;min-width:560px;font-size:.92rem}
-.playbook td,.playbook th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-
 .foot{padding:26px 0 10px;text-align:center;color:var(--muted);font-size:.85rem}
 .heart-line{display:flex;justify-content:center;align-items:center;gap:8px;padding:10px 0 4px;font-size:.9rem}
 .heart-line a{color:var(--muted);text-decoration:none;font-weight:600}
@@ -195,4 +188,4 @@ dialog::backdrop{background:rgba(16,24,40,.45)}
 .pv-grand{font-size:1.2rem;font-weight:800;border-bottom:2px solid var(--ink)!important}
 .pv-terms{padding-left:20px;font-size:.92rem}
 .pv-legal{font-size:.8rem;color:var(--muted)}
-@media print{.top,.tool,.steps,.bar,.actions,.foot,.playbook,.signbox .row{display:none!important}body{padding:0;background:#fff}.step{border:0}}
+@media print{.top,.tool,.steps,.bar,.actions,.foot,.signbox .row{display:none!important}body{padding:0;background:#fff}.step{border:0}}

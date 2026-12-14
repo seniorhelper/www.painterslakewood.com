@@ -1,7 +1,7 @@
 /* Offline support for /estimator/ only. Pages and the price book: network first, cached copy when offline.
    Code, styles, logo and the PDF library: cache first (the version below changes on every release). */
-var V = "phest-v2.0.0";
-var CORE = ["./", "app.js?v=2.0.0", "engine.js?v=2.0.0", "proposal.js?v=2.0.0", "estimator.css?v=2.0.0", "prices.json", "logo.png", "logo-pdf.jpg", "vendor/pdf-lib.min.js", "manifest.webmanifest"];
+var V = "phest-v2.1.0";
+var CORE = ["./", "app.js?v=2.1.0", "engine.js?v=2.1.0", "proposal.js?v=2.1.0", "estimator.css?v=2.1.0", "prices.json", "logo.png", "logo-pdf.jpg", "vendor/pdf-lib.min.js", "manifest.webmanifest"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
