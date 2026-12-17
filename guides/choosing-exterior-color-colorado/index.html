@@ -49,9 +49,9 @@ p{margin-bottom:1rem}a{color:var(--pine);text-decoration-thickness:1.5px;text-un
 .side-b ul{list-style:none;margin:12px 0}.side-b li{padding:6px 0 6px 22px;position:relative;border-bottom:1px dashed var(--line);font-size:.97rem}
 .side-b li::before{content:"";position:absolute;left:2px;top:13px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg)}
 .side-b .b{width:100%;justify-content:center;margin-top:8px}
-#winter-offer{border:2px dashed var(--gold);background:#fffaf0;padding:22px 24px;margin:28px 0}
-#winter-offer .wo-k{font:700 .78rem var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--clay-d)}
-#winter-offer h2{margin:.2rem 0 .5rem;font-size:1.5rem}#winter-offer p:last-child{margin-bottom:0}
+#current-offer{border:2px dashed var(--gold);background:#fffaf0;padding:22px 24px;margin:28px 0}
+#current-offer .wo-k{font:700 .78rem var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--clay-d)}
+#current-offer h2{margin:.2rem 0 .5rem;font-size:1.5rem}#current-offer p:last-child{margin-bottom:0}
 .qa{margin-top:8px;border-top:2px solid var(--pine)}.qa .q{padding:16px 0;border-bottom:1px solid var(--line)}
 .qa h3{margin:0 0 .3rem;font-size:1.12rem}.qa p{margin:0}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin:1rem 0}
@@ -130,7 +130,7 @@ var items=document.querySelectorAll('.mi');function shut(){items.forEach(functio
 items.forEach(function(i){var b=i.querySelector('button');b.addEventListener('click',function(e){e.stopPropagation();var o=i.classList.contains('open');shut();if(!o){i.classList.add('open');b.setAttribute('aria-expanded','true')}})});
 document.addEventListener('click',shut);document.addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
 var L=0;function load(){if(L)return;L=1;var s=document.createElement('script');s.src='/rollo.js';document.body.appendChild(s)}['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,load,{once:true,passive:true})});setTimeout(load,4000);
-if(Date.now()>=Date.UTC(2027,0,1,7)){document.querySelectorAll('#winter-offer').forEach(function(w){var d=w.querySelector('.wo-deal'),a=w.querySelector('.wo-after'),h=w.querySelector('h2');if(d)d.remove();if(a)a.hidden=false;if(h)h.textContent='Winter is interior season';});}})();</script><script>
+})();</script><script>
 (function(){
  var t0=Date.now(),human=false;
  ['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){human=true;},{passive:true});});

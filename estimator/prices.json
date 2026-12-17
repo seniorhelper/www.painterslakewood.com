@@ -1040,12 +1040,6 @@
   "rushLabel": "Rush start (within 7 days)",
   "afterHoursLabel": "Evenings / weekends (commercial)"
  },
- "promo": {
-  "label": "Winter booking: 25% off labor",
-  "detail": "25% off labor — booked by Dec 31, 2026 (paint/materials not included)",
-  "pctLabor": 0.25,
-  "endsISO": "2026-12-31"
- },
  "addons": [
   {
    "id": "color_consult",

@@ -60,7 +60,7 @@
       project: { zone: BR.defaultZone || "metro", leadSafe: false, promo: promoLive(), selected: "better", addons: {}, courtesy: "", rep: lsGet("rep") || "", notes: "" },
       areas: [], sign: { name: "", date: t, consent: false, data: "", at: "" } };
   }
-  function promoLive() { return !!(P && P.promo && new Date() <= new Date(P.promo.endsISO + "T23:59:59-07:00")); }
+  function promoLive() { return false; }
 
   var PRESETS = {
     room: [["Living room", {}], ["Primary bedroom", { walkins: 1 }], ["Bedroom", { closets: 1 }], ["Kitchen", {}], ["Bathroom", {}], ["Dining room", {}], ["Hallway", {}], ["Stairwell", { mode: "flat", flatKey: "flat_stairwell" }], ["Office", {}], ["Family room", {}], ["Basement", {}], ["Laundry", {}], ["Other room", {}]],
@@ -254,7 +254,7 @@
       return '<div class="addon">' + chk(esc(d.label) + ' <small>' + money(P.items[d.item].price[0]) + (d.unit === "flat" ? "" : " / " + esc(d.unit)) + '</small>', 'data-addon="' + d.id + '"', !!v) +
         (d.unit === "flat" ? "" : '<input class="qty" type="number" inputmode="decimal" min="0" step="any" aria-label="' + esc(d.qtyLabel || d.unit) + ' for ' + esc(d.label) + '" placeholder="' + esc(d.qtyLabel || d.unit) + '" data-addonqty="' + d.id + '" value="' + esc(typeof v === "number" || typeof v === "string" ? v : "") + '">') + '</div>';
     }).join("");
-    var promo = P.promo ? '<div class="promo-box">' + chk("<b>" + esc(P.promo.label) + "</b>", 'data-b="project.promo"', p.promo && promoLive(), esc(P.promo.detail)) + '<p class="promo-eff" id="promo-eff"></p>' + (promoLive() ? "" : '<p class="hint">This promo ended ' + esc(D.fmtDate(P.promo.endsISO)) + '.</p>') + '</div>' : "";
+    var promo = '<div class="promo-box"><p><b>Current offer:</b> $1,000 off interior painting, or $1,000 off exterior painting. Exceptions apply. Ask which exceptions apply to this project.</p></div>';
     $("#step3").innerHTML =
       '<h2>Options</h2><p class="hint">Review the options with the customer, then tap the column they choose to carry it into the proposal.</p>' +
       '<div class="opts" id="opts" role="radiogroup" aria-label="Choose the option for the proposal"></div>' + promo +
@@ -287,7 +287,7 @@
     var pe = $("#promo-eff");
     if (pe) {
       var sv = t.savings > 0 && R.promoOn;
-      pe.innerHTML = sv ? '25% off labor = <b>' + (t.savingsPct * 100).toFixed(1) + '% off this ' + esc(t.label) + ' total</b> (' + money(t.regular) + ' &rarr; ' + money(t.total) + ', saves ' + money(t.savings) + ')' : (R.promoOn && t.minimumApplied ? "The minimum project charge applies, so the promo does not lower this price." : "");
+      pe.innerHTML = "";
     }
     var w = $("#warns");
     if (w) w.innerHTML = R.warnings.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
