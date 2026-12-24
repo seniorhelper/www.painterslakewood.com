@@ -355,7 +355,7 @@
     });
   };
 
-  /* ---------- office delivery: hardened FormSubmit (honeypot, time trap, interaction gate,
+  /* ---------- office delivery: lead server (honeypot, time trap, interaction gate,
      endpoint assembled at runtime from base64 parts on <body data-*>) ---------- */
   var t0 = Date.now(), human = false;
   if (root.document) ["keydown", "pointerdown", "touchstart"].forEach(function (ev) { document.addEventListener(ev, function () { human = true; }, { passive: true, capture: true }); });
